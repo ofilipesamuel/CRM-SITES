@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1119">
+  <title>CRM de prospecção</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1119;
+      --panel: #141b27;
+      --field: #101620;
+      --line: #293445;
+      --text: #eef3fa;
+      --muted: #a3b0c3;
+      --mint: #81f3ca;
+      --yellow: #f4cb80;
+      --purple: #c7b4ff;
+      --blue: #a2bdff;
+      --red: #ffadb6;
+      --radius: 17px;
+      font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: var(--mint);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    .wrap {
+      width: min(1320px, calc(100% - 72px));
+      margin-inline: auto;
+    }
+
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: #10151f;
+    }
+
+    .top .wrap {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 720;
+      letter-spacing: -.02em;
+    }
+
+    .mark {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      gap: 3px;
+      width: 35px;
+      height: 35px;
+      padding-bottom: 9px;
+      border-radius: 10px;
+      background: var(--mint);
+    }
+
+    .mark i {
+      width: 4px;
+      height: 7px;
+      background: #14392e;
+      border-radius: 2px;
+    }
+
+    .mark i:nth-child(2) {
+      height: 12px;
+    }
+
+    .mark i:nth-child(3) {
+      height: 17px;
+    }
+
+    .backup,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #192231;
+      color: var(--text);
+      font-size: .875rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #233044;
+    }
+
+    .primary {
+      background: var(--mint);
+      border-color: transparent;
+      color: #122d25;
+    }
+
+    .primary:hover {
+      background: #abffe0;
+    }
+
+    .danger {
+      color: var(--red);
+    }
+
+    .backup .button {
+      background: transparent;
+    }
+
+    .backup .button:hover {
+      background: #1e293a;
+    }
+
+    main {
+      padding-block: 34px 32px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 179px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 29px 32px;
+      border: 1px solid #295047;
+      border-radius: 21px;
+      background: radial-gradient(ellipse at 94% 15%, #1c4b3f 0%, #172f2e 41%, #14222b 82%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 39%;
+      background-image: linear-gradient(#a7ffcf1c 1px, transparent 1px), linear-gradient(90deg, #a7ffcf1c 1px, transparent 1px);
+      background-size: 27px 27px;
+      mask-image: linear-gradient(90deg, transparent, #000 75%);
+    }
+
+    .hero-art {
+      position: absolute;
+      z-index: -1;
+      right: clamp(30px, 9vw, 150px);
+      bottom: -42px;
+      height: 160px;
+      display: flex;
+      align-items: end;
+      gap: 15px;
+      transform: skewY(-8deg);
+      opacity: .68;
+    }
+
+    .hero-art i {
+      width: 41px;
+      height: 47%;
+      border: 1px solid #7bf3cb66;
+      border-radius: 9px 9px 0 0;
+      background: linear-gradient(#81f3ca38, #81f3ca04);
+    }
+
+    .hero-art i:nth-child(2) {
+      height: 63%;
+    }
+
+    .hero-art i:nth-child(3) {
+      height: 82%;
+    }
+
+    .hero-art i:nth-child(4) {
+      height: 104%;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.25vw, 3.15rem);
+      letter-spacing: -.06em;
+      line-height: 1.07;
+      font-weight: 760;
+    }
+
+    .hero p {
+      margin-top: 11px;
+      color: #bdd6d3;
+      max-width: 48ch;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-block: 17px 24px;
+    }
+
+    .stat {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 15px 17px;
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 610;
+    }
+
+    .stat-icon {
+      flex: 0 0 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.9rem;
+      font-weight: 720;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.05em;
+    }
+
+    .workspace {
+      display: grid;
+      align-items: start;
+      grid-template-columns: minmax(310px, 1fr) minmax(0, 1.9fr);
+      gap: 17px;
+    }
+
+    .panel {
+      min-width: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .panel-head {
+      padding: 21px 21px 16px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+
+    .heading-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(147px, .55fr);
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      background: var(--field);
+      padding: 9px 10px;
+      font-size: .875rem;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8594a9;
+      opacity: 1;
+    }
+
+    select {
+      appearance: none;
+      padding-right: 29px;
+      background-image: linear-gradient(45deg, transparent 46%, var(--muted) 49%, var(--muted) 64%, transparent 67%), linear-gradient(-45deg, transparent 46%, var(--muted) 49%, var(--muted) 64%, transparent 67%);
+      background-position: right 14px center, right 10px center;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    textarea {
+      min-height: 77px;
+      resize: vertical;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      padding-left: 36px;
+    }
+
+    .search::before,
+    .search::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .search::before {
+      left: 13px;
+      top: 13px;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+    }
+
+    .search::after {
+      left: 23px;
+      top: 23px;
+      width: 5px;
+      height: 1.5px;
+      background: var(--muted);
+      transform: rotate(45deg);
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(176px, .9fr) minmax(94px, .6fr);
+      gap: 12px;
+      padding: 10px 21px;
+      border-block: 1px solid var(--line);
+      background: #111824;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 650;
+    }
+
+    .table-head span:last-child {
+      text-align: right;
+    }
+
+    .lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(176px, .9fr) minmax(94px, .6fr);
+      align-items: center;
+      gap: 8px 12px;
+      padding: 13px 21px;
+    }
+
+    .lead+.lead {
+      border-top: 1px solid var(--line);
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .avatar {
+      display: grid;
+      flex: 0 0 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid #365751;
+      border-radius: 10px;
+      background: #1b3533;
+      color: var(--mint);
+      font-size: .875rem;
+      font-weight: 700;
+    }
+
+    .name,
+    .sector {
+      display: block;
+    }
+
+    .sector,
+    .details {
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .stage {
+      --stage: var(--muted);
+      color: var(--stage);
+      border-color: color-mix(in srgb, var(--stage) 35%, var(--line));
+      background-color: color-mix(in srgb, var(--stage) 8%, var(--field));
+      padding-left: 8px;
+    }
+
+    .stage[data-stage="aguardando"] {
+      --stage: var(--yellow);
+    }
+
+    .stage[data-stage="respondeu"] {
+      --stage: var(--blue);
+    }
+
+    .stage[data-stage="proposta"] {
+      --stage: var(--purple);
+    }
+
+    .stage[data-stage="fechado"] {
+      --stage: var(--mint);
+    }
+
+    .stage[data-stage="sem-interesse"] {
+      --stage: var(--red);
+    }
+
+    .value {
+      text-align: right;
+      font-weight: 680;
+      font-size: .875rem;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+
+    .details summary {
+      width: fit-content;
+      padding-block: 3px;
+    }
+
+    .details summary:hover {
+      color: var(--text);
+    }
+
+    .details p {
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .notes {
+      white-space: pre-wrap;
+    }
+
+    .lead .actions {
+      grid-column: 1 / -1;
+    }
+
+    .lead .button {
+      min-height: 36px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 42px 16px 46px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 11px;
+      border: 1px solid #365751;
+      border-radius: 14px;
+      background: #1b3533;
+      color: var(--mint);
+      font-size: 1.4rem;
+    }
+
+    .empty p {
+      color: var(--muted);
+      margin-top: 5px;
+      font-size: .875rem;
+    }
+
+    .entry .panel-head {
+      padding-bottom: 14px;
+    }
+
+    .entry .panel-head p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    form {
+      padding: 0 21px 21px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 11px;
+    }
+
+    .field {
+      display: grid;
+      align-content: start;
+      gap: 5px;
+      font-size: .875rem;
+      font-weight: 620;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    form .primary {
+      min-height: 43px;
+    }
+
+    .storage {
+      color: var(--muted);
+      font-size: .875rem;
+      margin-top: 16px;
+    }
+
+    .storage::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      vertical-align: 1px;
+      background: var(--mint);
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .storage[data-error="true"]::before {
+      background: var(--red);
+    }
+
+    .flash {
+      position: fixed;
+      z-index: 1;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 30px);
+      background: #20352f;
+      border: 1px solid #477c68;
+      border-radius: 12px;
+      padding: 10px 15px;
+      box-shadow: 0 8px 28px #0009;
+    }
+
+    .flash[data-error="true"] {
+      background: #38222c;
+      border-color: #85515e;
+    }
+
+    .flash:empty {
+      visibility: hidden;
+    }
+
+    @media (max-width: 920px) {
+      .wrap {
+        width: calc(100% - 36px);
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .wrap {
+        width: calc(100% - 24px);
+      }
+
+      .top .wrap {
+        padding-block: 10px;
+        min-height: 0;
+        flex-wrap: wrap;
+      }
+
+      .backup {
+        gap: 5px;
+      }
+
+      .backup .button {
+        padding-inline: 8px;
+      }
+
+      main {
+        padding-top: 17px;
+      }
+
+      .hero {
+        padding: 22px 17px;
+        min-height: 150px;
+      }
+
+      .hero-art {
+        opacity: .22;
+        right: -10px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-block: 11px 16px;
+      }
+
+      .stat {
+        padding: 10px 9px;
+      }
+
+      .stat-head {
+        gap: 6px;
+        line-height: 1.2;
+      }
+
+      .stat-icon {
+        flex-basis: 23px;
+        height: 23px;
+      }
+
+      .stat strong {
+        font-size: 1.65rem;
+      }
+
+      .panel-head {
+        padding-inline: 13px;
+      }
+
+      form {
+        padding-inline: 13px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .table-head {
+        display: none;
+      }
+
+      .lead {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-inline: 13px;
+      }
+
+      .lead .stage {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        width: fit-content;
+        max-width: 100%;
+      }
+
+      .lead .value {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    @media (max-width: 360px) {
+      form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> CRM de prospecção</div>
+      <div class="backup" aria-label="Backup de dados">
+        <button class="button" type="button" id="exportar">Exportar JSON</button>
+        <button class="button" type="button" id="importar">Importar JSON</button>
+        <input id="arquivo" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h1 id="titulo">Painel de prospecção</h1>
+      <p>Organize seus contatos e acompanhe cada oportunidade até o fechamento.</p>
+    </section>
+
+    <section class="stats" aria-label="Resumo da prospecção">
+      <article class="stat" style="--accent:var(--blue)">
+        <div class="stat-head"><span class="stat-icon" aria-hidden="true">≡</span>Total de Contatados</div><strong
+          id="total">0</strong>
+      </article>
+      <article class="stat" style="--accent:var(--yellow)">
+        <div class="stat-head"><span class="stat-icon" aria-hidden="true">◷</span>Aguardando Resposta</div><strong
+          id="aguardando">0</strong>
+      </article>
+      <article class="stat" style="--accent:var(--purple)">
+        <div class="stat-head"><span class="stat-icon" aria-hidden="true">◈</span>Em Negociação</div><strong
+          id="negociacao">0</strong>
+      </article>
+      <article class="stat" style="--accent:var(--mint)">
+        <div class="stat-head"><span class="stat-icon" aria-hidden="true">✓</span>Fechados</div><strong
+          id="fechados">0</strong>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel entry" aria-labelledby="novo-titulo">
+        <div class="panel-head">
+          <h2 id="novo-titulo">Adicionar cliente</h2>
+          <p>Empresa, data e status são obrigatórios.</p>
+        </div>
+        <form id="cadastro">
+          <label class="field full">Nome da Empresa <input name="empresa" placeholder="Ex. Studio Aurora"
+              maxlength="120" required></label>
+          <label class="field full">Nicho <input name="nicho" placeholder="Ex. Arquitetura" maxlength="100"></label>
+          <label class="field">Link do Instagram <input name="instagram" placeholder="@empresa" maxlength="250"
+              autocapitalize="off"></label>
+          <label class="field">WhatsApp <input name="whatsapp" type="tel" placeholder="DDD + número"
+              maxlength="35"></label>
+          <label class="field">Data do 1º Contato <input name="data" type="date" min="1900-01-01" max="9999-12-31"
+              required></label>
+          <label class="field">Valor Estimado (R$) <input name="valor" inputmode="decimal" placeholder="0,00"
+              maxlength="18"></label>
+          <label class="field full">Status <select name="status" required></select></label>
+          <label class="field full">Observações / Próximo Passo <textarea name="notas"
+              placeholder="Ex. Enviar proposta na sexta-feira" maxlength="3000"></textarea></label>
+          <button class="button primary full" type="submit"><span aria-hidden="true">+</span> Adicionar cliente</button>
+        </form>
+      </section>
+
+      <section class="panel contacts" aria-labelledby="lista-titulo">
+        <div class="panel-head">
+          <div class="heading-line">
+            <h2 id="lista-titulo">Clientes</h2><span class="count" id="quantidade" aria-live="polite"></span>
+          </div>
+          <div class="toolbar">
+            <div class="search"><input id="busca" type="search" aria-label="Buscar por nome da empresa"
+                placeholder="Buscar por nome da empresa"></div>
+            <select id="filtro" aria-label="Filtrar por status">
+              <option value="">Todos os status</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-head" aria-hidden="true"><span>Empresa</span><span>Status</span><span>Valor estimado</span>
+        </div>
+        <div id="clientes" role="list" aria-label="Clientes encontrados"></div>
+        <div class="empty" id="vazio">
+          <span class="empty-icon" aria-hidden="true">≡</span>
+          <strong id="vazio-titulo">Nenhum cliente cadastrado</strong>
+          <p id="vazio-texto">Adicione o primeiro contato pelo formulário.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="storage" id="armazenamento" role="status">Os dados ficam salvos neste navegador.</p>
+  </main>
+  <div class="flash" id="mensagem" role="status" aria-atomic="true"></div>
+
+  <template id="modelo-cliente">
+    <article class="lead" role="listitem">
+      <div class="identity"><span class="avatar" aria-hidden="true"></span>
+        <div><strong class="name"></strong><span class="sector"></span></div>
+      </div>
+      <select class="stage" data-action="status"></select>
+      <span class="value"></span>
+      <div class="actions">
+        <a class="button" data-action="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button class="button danger" type="button" data-action="excluir">Excluir</button>
+      </div>
+      <details class="details">
+        <summary>Detalhes</summary>
+        <p class="first-contact"></p>
+        <p class="instagram"><a target="_blank" rel="noopener noreferrer">Abrir Instagram</a></p>
+        <p class="notes"></p>
+      </details>
+    </article>
+  </template>
+
+  <script>
+    'use strict';
+
+    const CHAVE = 'crm-prospeccao-v1';
+    const STATUS = new Map([
+      ['aguardando', 'Aguardando Resposta'],
+      ['respondeu', 'Respondeu'],
+      ['proposta', 'Reunião/Proposta'],
+      ['fechado', 'Fechado'],
+      ['sem-interesse', 'Sem Interesse']
+    ]);
+    const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const porId = (id) => document.getElementById(id);
+    const formulario = porId('cadastro');
+    const lista = porId('clientes');
+    const busca = porId('busca');
+    const filtro = porId('filtro');
+    const arquivo = porId('arquivo');
+    const armazenamento = porId('armazenamento');
+    let clientes = [];
+    let erroAoLer = false;
+    let temporizador;
+
+    function hoje() {
+      const data = new Date();
+      return [data.getFullYear(), data.getMonth() + 1, data.getDate()]
+        .map((parte) => String(parte).padStart(2, '0')).join('-');
+    }
+
+    function adicionarOpcoes(select) {
+      for (const [valor, rotulo] of STATUS) select.add(new Option(rotulo, valor));
+    }
+
+    function informar(texto, erro = false) {
+      const mensagem = porId('mensagem');
+      mensagem.dataset.error = erro;
+      mensagem.textContent = texto;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => { mensagem.textContent = ''; }, erro ? 8500 : 3600);
+    }
+
+    function estadoDoArmazenamento(erro, texto) {
+      armazenamento.dataset.error = erro;
+      armazenamento.textContent = texto;
+    }
+
+    function numeroWhatsApp(entrada) {
+      if (!entrada) return '';
+      if (!/^\+?[\d\s().-]+$/.test(entrada)) return null;
+      let digitos = entrada.replace(/\D/g, '');
+      if (!entrada.startsWith('+') && [10, 11].includes(digitos.length)) digitos = '55' + digitos;
+      return /^[1-9]\d{7,14}$/.test(digitos) ? digitos : null;
+    }
+
+    function linkInstagram(entrada) {
+      if (!entrada) return '';
+      if (/^@?[a-z\d._]{1,30}$/i.test(entrada) && !/^instagram\.com$/i.test(entrada)) {
+        return 'https://www.instagram.com/' + entrada.replace(/^@/, '') + '/';
+      }
+      try {
+        const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(entrada) ? entrada : 'https://' + entrada);
+        if (!['http:', 'https:'].includes(url.protocol) ||
+          !['instagram.com', 'www.instagram.com'].includes(url.hostname) ||
+          url.username || url.password || url.port || url.pathname === '/') return null;
+        return 'https://www.instagram.com' + url.pathname;
+      } catch {
+        return null;
+      }
+    }
+
+    function lerValor(entrada) {
+      if (!entrada) return null;
+      const texto = entrada.replace(/^R\$\s*/, '').trim();
+      const brasileiro = /^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/;
+      const decimalComPonto = /^\d+\.\d{1,2}$/;
+      if (!brasileiro.test(texto) && !decimalComPonto.test(texto)) return NaN;
+      const valor = Number(decimalComPonto.test(texto) ? texto : texto.replace(/\./g, '').replace(',', '.'));
+      return Number.isFinite(valor) && valor <= 999999999999.99 ? valor : NaN;
+    }
+
+    function dataValida(valor) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(valor) || valor < '1900-01-01') return false;
+      const data = new Date(valor + 'T00:00:00Z');
+      return Number.isFinite(data.getTime()) && data.toISOString().slice(0, 10) === valor;
+    }
+
+    function validarBackup(backup) {
+      if (!backup || backup.versao !== 1 || !Array.isArray(backup.clientes)) throw new Error('Formato de backup inválido.');
+      const ids = new Set();
+      return backup.clientes.map((item, indice) => {
+        const { id, empresa, nicho, instagram, whatsapp, data, status, valor, notas } = item ?? {};
+        const camposTexto = [id, empresa, nicho, instagram, whatsapp, data, status, notas];
+        if (!camposTexto.every((campo) => typeof campo === 'string') || !id || ids.has(id) ||
+          !empresa.trim() || !STATUS.has(status) || !dataValida(data) ||
+          linkInstagram(instagram) === null || (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp)) ||
+          (valor !== null && (!Number.isFinite(valor) || valor < 0 || valor > 999999999999.99))) {
+          throw new Error('Registro inválido no backup, na posição ' + (indice + 1) + '.');
+        }
+        ids.add(id);
+        return { id, empresa, nicho, instagram: linkInstagram(instagram), whatsapp, data, status, valor, notas };
+      });
+    }
+
+    function salvar(proximos) {
+      if (erroAoLer) {
+        informar('Importe um backup válido para recuperar o armazenamento.', true);
+        return false;
+      }
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify({ versao: 1, clientes: proximos }));
+      } catch {
+        estadoDoArmazenamento(true, 'O navegador bloqueou a gravação ou o espaço disponível acabou.');
+        informar('Não foi possível salvar a alteração.', true);
+        return false;
+      }
+      clientes = proximos;
+      estadoDoArmazenamento(false, 'Os dados ficam salvos neste navegador.');
+      return true;
+    }
+
+    function semAcentos(texto) {
+      return texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+    }
+
+    function criarLinha(cliente) {
+      const linha = porId('modelo-cliente').content.firstElementChild.cloneNode(true);
+      linha.dataset.id = cliente.id;
+      const selecionar = (seletor) => linha.querySelector(seletor);
+      const iniciais = cliente.empresa.trim().split(/\s+/).slice(0, 2).map((palavra) => Array.from(palavra)[0]);
+      selecionar('.avatar').textContent = iniciais.join('').toLocaleUpperCase('pt-BR');
+      selecionar('.name').textContent = cliente.empresa;
+      selecionar('.sector').textContent = cliente.nicho;
+      selecionar('.value').textContent = cliente.valor === null ? '—' : moeda.format(cliente.valor);
+      selecionar('.first-contact').textContent = '1º contato em ' + cliente.data.split('-').reverse().join('/');
+
+      const seletor = selecionar('.stage');
+      adicionarOpcoes(seletor);
+      seletor.value = cliente.status;
+      seletor.dataset.stage = cliente.status;
+      seletor.setAttribute('aria-label', 'Alterar status de ' + cliente.empresa);
+
+      const whatsapp = selecionar('[data-action="whatsapp"]');
+      whatsapp.hidden = !cliente.whatsapp;
+      whatsapp.setAttribute('aria-label', 'Abrir WhatsApp de ' + cliente.empresa);
+      if (cliente.whatsapp) whatsapp.href = 'https://wa.me/' + cliente.whatsapp;
+      selecionar('[data-action="excluir"]').setAttribute('aria-label', 'Excluir ' + cliente.empresa);
+
+      const instagram = selecionar('.instagram');
+      instagram.hidden = !cliente.instagram;
+      if (cliente.instagram) instagram.querySelector('a').href = cliente.instagram;
+      const notas = selecionar('.notes');
+      notas.hidden = !cliente.notas;
+      notas.textContent = cliente.notas;
+      return linha;
+    }
+
+    function atualizarIndicadores() {
+      porId('total').textContent = clientes.length;
+      porId('aguardando').textContent = clientes.filter(({ status }) => status === 'aguardando').length;
+      porId('negociacao').textContent = clientes.filter(({ status }) => ['respondeu', 'proposta'].includes(status)).length;
+      porId('fechados').textContent = clientes.filter(({ status }) => status === 'fechado').length;
+    }
+
+    function renderizar() {
+      atualizarIndicadores();
+      const termo = semAcentos(busca.value.trim());
+      const visiveis = clientes.filter(({ empresa, status }) =>
+        (!filtro.value || filtro.value === status) && semAcentos(empresa).includes(termo));
+      const detalhesAbertos = new Set(Array.from(lista.querySelectorAll('details[open]'), (detalhe) => detalhe.closest('.lead').dataset.id));
+      const linhas = document.createDocumentFragment();
+      for (const cliente of visiveis) {
+        const linha = criarLinha(cliente);
+        linha.querySelector('details').open = detalhesAbertos.has(cliente.id);
+        linhas.append(linha);
+      }
+      lista.replaceChildren(linhas);
+      porId('quantidade').textContent = visiveis.length + (visiveis.length === 1 ? ' cliente' : ' clientes');
+      porId('vazio').hidden = visiveis.length > 0;
+      porId('vazio-titulo').textContent = clientes.length ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado';
+      porId('vazio-texto').textContent = clientes.length ? 'Altere a busca ou o filtro de status.' : 'Adicione o primeiro contato pelo formulário.';
+    }
+
+    function erroDeCampo(nome, mensagem) {
+      const campo = formulario.elements[nome];
+      campo.setCustomValidity(mensagem);
+      campo.reportValidity();
+    }
+
+    adicionarOpcoes(formulario.elements.status);
+    adicionarOpcoes(filtro);
+    formulario.elements.data.value = hoje();
+    try {
+      const salvo = localStorage.getItem(CHAVE);
+      if (salvo !== null) clientes = validarBackup(JSON.parse(salvo));
+    } catch {
+      erroAoLer = true;
+      estadoDoArmazenamento(true, 'Não foi possível ler os dados locais. Importe um backup para restaurá-los.');
+    }
+    renderizar();
+
+    formulario.addEventListener('input', ({ target }) => target.setCustomValidity?.(''));
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const dados = new FormData(formulario);
+      const ler = (nome) => dados.get(nome).trim();
+      const empresa = ler('empresa');
+      const instagram = linkInstagram(ler('instagram'));
+      const whatsapp = numeroWhatsApp(ler('whatsapp'));
+      const valor = lerValor(ler('valor'));
+      const data = ler('data');
+      if (!empresa) return erroDeCampo('empresa', 'Informe o nome da empresa.');
+      if (instagram === null) return erroDeCampo('instagram', 'Informe um perfil ou link válido do Instagram.');
+      if (whatsapp === null) return erroDeCampo('whatsapp', 'Informe o DDD e o número, ou use + e o código do país.');
+      if (Number.isNaN(valor)) return erroDeCampo('valor', 'Informe um valor em reais, como 1.250,00.');
+      if (!dataValida(data)) return erroDeCampo('data', 'Informe uma data válida.');
+
+      const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const cliente = { id, empresa, nicho: ler('nicho'), instagram, whatsapp, data, status: ler('status'), valor, notas: ler('notas') };
+      if (!salvar([cliente, ...clientes])) return;
+      formulario.reset();
+      formulario.elements.data.value = hoje();
+      busca.value = '';
+      filtro.value = '';
+      renderizar();
+      formulario.elements.empresa.focus();
+      informar('Cliente adicionado.');
+    });
+
+    busca.addEventListener('input', renderizar);
+    filtro.addEventListener('change', renderizar);
+    lista.addEventListener('change', ({ target }) => {
+      if (target.dataset.action !== 'status') return;
+      const id = target.closest('.lead').dataset.id;
+      const atual = clientes.find((cliente) => cliente.id === id);
+      const status = target.value;
+      if (!atual || !STATUS.has(status)) return;
+      const proximos = clientes.map((cliente) => cliente.id === id ? { ...cliente, status } : cliente);
+      if (!salvar(proximos)) {
+        target.value = atual.status;
+        return;
+      }
+      target.dataset.stage = status;
+      if (filtro.value && filtro.value !== status) {
+        renderizar();
+        filtro.focus();
+      } else {
+        atualizarIndicadores();
+      }
+      informar('Status atualizado.');
+    });
+
+    lista.addEventListener('click', ({ target }) => {
+      const botao = target.closest('[data-action="excluir"]');
+      if (!botao) return;
+      const id = botao.closest('.lead').dataset.id;
+      const cliente = clientes.find((item) => item.id === id);
+      if (!cliente || !confirm(`Excluir “${cliente.empresa}”?`)) return;
+      if (!salvar(clientes.filter((item) => item.id !== id))) return;
+      renderizar();
+      (lista.querySelector('[data-action="excluir"]') || busca).focus();
+      informar('Cliente excluído.');
+    });
+
+    porId('exportar').addEventListener('click', () => {
+      if (erroAoLer) return informar('Os dados locais não puderam ser lidos para exportação.', true);
+      const dados = { versao: 1, exportadoEm: new Date().toISOString(), clientes };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'crm-backup-' + hoje() + '.json';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      informar('Download do backup iniciado.');
+    });
+
+    porId('importar').addEventListener('click', () => arquivo.click());
+    arquivo.addEventListener('change', async () => {
+      const selecionado = arquivo.files[0];
+      arquivo.value = '';
+      if (!selecionado) return;
+      let importados;
+      try {
+        importados = validarBackup(JSON.parse((await selecionado.text()).replace(/^\uFEFF/, '')));
+      } catch (erro) {
+        const mensagem = erro instanceof SyntaxError ? 'O arquivo selecionado não contém um JSON válido.' : erro.message;
+        informar(mensagem, true);
+        return;
+      }
+      const pergunta = `Importar ${importados.length} registro(s) e substituir os dados atuais?`;
+      if ((clientes.length || erroAoLer) && !confirm(pergunta)) return;
+      const erroAnterior = erroAoLer;
+      erroAoLer = false;
+      if (!salvar(importados)) {
+        erroAoLer = erroAnterior;
+        return;
+      }
+      busca.value = '';
+      filtro.value = '';
+      renderizar();
+      informar(`Backup importado. ${importados.length} registro(s) carregado(s).`);
+    });
+  </script>
+</body>
+
+</html>
